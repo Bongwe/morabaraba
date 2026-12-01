@@ -93,6 +93,21 @@ interface Game {
                 </svg>
               </ng-container>
 
+              <ng-container *ngIf="game.id === 'ndebele-art'">
+                <svg viewBox="0 0 120 120" class="game-svg">
+                  <rect x="4" y="4" width="112" height="112" fill="#F4C20D"/>
+                  <polygon points="4,4 32,4 4,32" fill="#141414"/>
+                  <polygon points="116,4 88,4 116,32" fill="#141414"/>
+                  <polygon points="4,116 32,116 4,88" fill="#141414"/>
+                  <polygon points="116,116 88,116 116,88" fill="#141414"/>
+                  <polygon points="60,4 116,60 60,116 4,60" fill="#E0301E" stroke="#141414" stroke-width="4"/>
+                  <polygon points="60,26 94,60 60,94 26,60" fill="#1B4FA0" stroke="#141414" stroke-width="4"/>
+                  <polygon points="60,44 76,60 60,76 44,60" fill="#F6F1E3" stroke="#141414" stroke-width="4"/>
+                  <path d="M60 4V116M4 60H116" stroke="#141414" stroke-width="4"/>
+                  <rect x="4" y="4" width="112" height="112" fill="none" stroke="#141414" stroke-width="6"/>
+                </svg>
+              </ng-container>
+
               <ng-container *ngIf="!game.available">
                 <div class="cs-art">?</div>
                 <div class="cs-badge">COMING SOON</div>
@@ -433,6 +448,17 @@ export class LobbyComponent {
       gradientStart: '#1a0505',
       gradientEnd: '#7f1d1d',
       route: '/checkers',
+      available: true
+    },
+    {
+      id: 'ndebele-art',
+      name: 'Ndebele Art',
+      description: 'Bold black lines, triangles and bright colour. A new generated Ndebele-style artwork every two minutes.',
+      genre: 'Art',
+      players: 'Generative',
+      gradientStart: '#3b1d02',
+      gradientEnd: '#b45309',
+      route: '/ndebele-art',
       available: true
     },
     {

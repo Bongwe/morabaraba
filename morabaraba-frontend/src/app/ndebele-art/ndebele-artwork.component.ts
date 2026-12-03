@@ -23,8 +23,8 @@ import { NdebeleArtwork } from './ndebele-art.model';
           [attr.stroke]="t.fill"
         />
       </g>
-      <path class="outline" [attr.d]="art.outlinePath" [attr.stroke]="art.ink" [attr.stroke-width]="art.outlineWidth" />
-      <path class="grid" [attr.d]="art.gridPath" [attr.stroke]="art.ink" [attr.stroke-width]="art.gridWidth" />
+      <path *ngIf="showOutlines" class="outline" [attr.d]="art.outlinePath" [attr.stroke]="art.ink" [attr.stroke-width]="art.outlineWidth" />
+      <path *ngIf="showGrid" class="grid" [attr.d]="art.gridPath" [attr.stroke]="art.ink" [attr.stroke-width]="art.gridWidth" />
       <rect
         class="frame"
         [attr.x]="art.frameWidth / 2"
@@ -47,6 +47,10 @@ import { NdebeleArtwork } from './ndebele-art.model';
 })
 export class NdebeleArtworkComponent {
   @Input({ required: true }) art!: NdebeleArtwork;
+  /** Draw the bold black lines separating the 8x8 blocks. */
+  @Input() showGrid = false;
+  /** Draw the black outlines where two colours meet. */
+  @Input() showOutlines = true;
 
   trackByIndex(index: number): number {
     return index;

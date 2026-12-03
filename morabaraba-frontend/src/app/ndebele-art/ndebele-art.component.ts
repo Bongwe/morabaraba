@@ -24,6 +24,8 @@ import { NdebeleArtworkComponent } from './ndebele-artwork.component';
             *ngFor="let a of [artwork]; trackBy: trackBySeed"
             class="art"
             [art]="a"
+            [showGrid]="showGrid"
+            [showOutlines]="showOutlines"
           ></app-ndebele-artwork>
         </figure>
 
@@ -33,6 +35,11 @@ import { NdebeleArtworkComponent } from './ndebele-artwork.component';
             <i *ngFor="let c of artwork.colours" [style.background]="c"></i>
           </span>
           <span class="seed">No. {{ seedLabel }}</span>
+        </div>
+
+        <div class="toggles">
+          <label><input type="checkbox" [checked]="showGrid" (change)="showGrid = !showGrid" /> Block lines</label>
+          <label><input type="checkbox" [checked]="showOutlines" (change)="showOutlines = !showOutlines" /> Colour outlines</label>
         </div>
 
         <div class="controls">
@@ -136,6 +143,15 @@ import { NdebeleArtworkComponent } from './ndebele-artwork.component';
       outline: 1px solid #2e2e4e;
     }
 
+    .toggles {
+      display: flex;
+      gap: 18px;
+      font-size: 13px;
+      color: #c7c7d9;
+    }
+    .toggles label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .toggles input { accent-color: #f4c20d; cursor: pointer; }
+
     .controls {
       display: flex;
       align-items: center;
@@ -200,6 +216,8 @@ export class NdebeleArtComponent implements OnInit, OnDestroy {
   readonly intervalMs = 2 * 60 * 1000;
 
   artwork!: NdebeleArtwork;
+  showGrid = false;
+  showOutlines = true;
   remainingMs = this.intervalMs;
 
   private nextAt = 0;
